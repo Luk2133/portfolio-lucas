@@ -5,6 +5,8 @@
 <head> <!-- head = configuracoes-->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- descrição usada por buscadores -->
+    <meta name="description" content="Portfólio de um estudante de Desenvolvimento Full Stack.">
     <title>Devora Código</title>
 </head>
 <!-- body = tudo que aparece na página -->
@@ -20,7 +22,10 @@
             <!-- O #sobre procura o id="sobre" -->
             <a href="#sobre">Sobre</a>
             <a href="#tecnologias">Tecnologias</a>
+            <a href="#projetos">Projetos</a>
+            <a href="#progresso">Progresso</a>
             <a href="#contato">Contato</a>
+
         </nav>
     </header>
 
@@ -62,38 +67,107 @@
             </ul>
         </section>
 
+
+        <section id="projetos">
+
+            <h2>Projetos</h2>
+
+
+            <!-- article = conteúdo independente -->
+            <article>
+                <h3>Meu Portfólio</h3>
+
+                <p>
+                    Projeto criado para praticar HTML, CSS e JavaScript.
+                </p>
+            </article>
+
+            <!-- aside = informação complementar -->
+            <aside>
+                <p>Este projeto será atualizado durante meus estudos.</p>
+            </aside>
+
+
+        </section>
+
+
+        <!-- section = área do progresso dos estudos -->
+        <section id="progresso">
+
+            <h2>Progresso dos estudos</h2>
+
+
+            <!-- table = cria uma tabela -->
+            <table>
+                <!-- caption = título da tabela -->
+                <caption>Conteúdos estudados</caption>
+                <thead>
+                    <!-- tr = linha -->
+                    <tr>
+                        <!-- th = célula de título -->
+                        <th scope="col">Tecnologia</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+
+                <!-- tbody = conteúdo da tabela -->
+                <tbody>
+                    <tr>
+                        <!-- td = célula comum -->
+                        <td>HTML</td>
+                        <td>Em andamento</td>
+                    </tr>
+
+                    <tr>
+                        <td>CSS</td>
+                        <td>Próximo conteúdo</td>
+                    </tr>
+
+                    <tr>
+                        <td>JavaScript</td>
+                        <td>Aguardando</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+        </table>
+
+
+
+        </section>
+
         <!-- section = área de contato -->
         <section id="contato">
             <h2>Contato</h2>
 
             <!-- a = cria um link -->
-            <!-- target="_blank" = abre em outra aba -->
-
             <a href="https://github.com/Luk2133" target="_blank" rel="noopener noreferrer">
                 Meu GitHub
             </a>
 
             <!-- form = agrupa os campos -->
             <form>
-                <!-- label identifica o campo -->
-                <label for="nome" Nome:</label>
+                <!-- for deve ser igual ao id do input -->
+                <label for="nome">Nome:</label>
 
+                <!-- input = campo curto -->
+                <input type="text" id="nome" name="nome" required>
 
-                    <!-- input = campo curto -->
-                    <input type="text" id="nome" name="nome" required>
+                <label for="email">E-mail:</label>
 
-                    <label for="mensagem">Mensagem:</label>
+                <!-- type="email" verifica o formato do e-mail -->
+                <input type="email" id="email" name="email" required>
 
-                    <!-- textarea = campo de texto maior -->
-                    <textarea id="mensagem" name="mensagem" required></textarea>
+                <label for="mensagem">Mensagem:</label>
 
-                    <!-- submit tenta enviar o formulário -->
-                    <button type="submit">Enviar</button>
+                <!-- textarea = campo de texto maior -->
+                <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+
+                <!-- submit tenta enviar o formulário -->
+                <button type="submit">Enviar</button>
             </form>
-
-
-
-
         </section>
 
 
