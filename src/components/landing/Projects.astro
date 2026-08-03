@@ -1,0 +1,68 @@
+---
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import { projectItems } from "@/data/portfolio";
+import { getContent } from "@/lib/getContent";
+---
+
+<section class="scroll-mt-28" id="projects">
+  <Wrapper variant="standard" class="py-16 lg:py-28">
+    <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-4">
+      <div class="lg:col-start-2">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent-400">
+          {getContent("sections.projects.eyebrow", "Projetos planejados")}
+        </p>
+      </div>
+      <Text
+        tag="h2"
+        variant="textXL"
+        class="font-semibold leading-snug tracking-tight text-white lg:col-span-2"
+      >
+        {getContent("sections.projects.title", "Próximos projetos")}
+      </Text>
+    </div>
+
+    <p class="mt-5 max-w-2xl text-sm leading-relaxed text-base-400 lg:ml-[25%]">
+      Ideias que estou preparando para aplicar o que venho aprendendo e transformar estudo em experiência prática.
+    </p>
+
+    <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      {
+        projectItems.map((project, index) => (
+          <a
+            href={`/projeto/${project.slug}`}
+            class="project-card group relative min-h-[26rem] overflow-hidden rounded-[2rem] p-7 sm:p-9"
+          >
+            <div class="project-grid" aria-hidden="true"></div>
+            <div class="relative z-1 flex h-full flex-col">
+              <div class="flex items-start justify-between gap-4">
+                <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent-400">
+                  0{index + 1} // {getContent(`projects.${project.slug}.year`, project.year)}
+                </span>
+                <span class="project-status">
+                  {getContent(`projects.${project.slug}.category`, project.category)}
+                </span>
+              </div>
+
+              <div class="mt-auto pt-24">
+                <Text
+                  tag="h3"
+                  variant="displaySM"
+                  class="max-w-lg font-semibold leading-tight tracking-tight text-white transition-transform duration-300 group-hover:-translate-y-1"
+                >
+                  {getContent(`projects.${project.slug}.title`, project.title)}
+                </Text>
+                <p class="mt-5 max-w-xl text-sm leading-relaxed text-base-300">
+                  {getContent(`projects.${project.slug}.description`, project.description)}
+                </p>
+                <span class="mt-8 inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-accent-300">
+                  Ver planejamento <span aria-hidden="true">↗</span>
+                </span>
+              </div>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </Wrapper>
+</section>

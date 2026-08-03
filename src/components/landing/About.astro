@@ -1,0 +1,36 @@
+---
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+---
+
+<section class="scroll-mt-28" id="about">
+  <Wrapper variant="standard" class="py-16 lg:py-28">
+    <div class="section-panel grid grid-cols-1 gap-10 rounded-[2rem] p-7 lg:grid-cols-4 lg:p-12">
+      <div class="lg:col-start-1">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent-400">Sobre mim</p>
+      </div>
+
+      <div class="lg:col-span-2 lg:col-start-2">
+        <Text tag="h2" variant="textXL" class="font-semibold leading-snug tracking-tight text-white">
+          Aprendendo, construindo e evoluindo um projeto de cada vez.
+        </Text>
+        <p class="mt-6 text-base leading-relaxed text-base-300">
+          Sou Lucas Boscarino de Souza, desenvolvedor Full Stack em formação. Tenho interesse em
+          transformar ideias em soluções digitais úteis e estou construindo minha experiência com
+          projetos próprios e trabalhos voltados para necessidades reais.
+        </p>
+      </div>
+
+      <div class="lg:col-start-4">
+        <p class="mb-4 text-xs uppercase tracking-[0.18em] text-base-400">Em aprendizado</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="skill-chip">HTML</span>
+          <span class="skill-chip">CSS</span>
+          <span class="skill-chip">JavaScript</span>
+          <span class="skill-chip">Git</span>
+          <span class="skill-chip">Desenvolvimento web</span>
+        </div>
+      </div>
+    </div>
+  </Wrapper>
+</section>

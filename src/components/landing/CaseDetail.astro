@@ -1,0 +1,87 @@
+---
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import type { PortfolioCase } from "@/data/portfolio";
+import { getContent } from "@/lib/getContent";
+
+interface Props {
+  item: PortfolioCase;
+  contentPrefix: string;
+  backHref: string;
+  backLabel: string;
+  eyebrow: string;
+}
+
+const { item, contentPrefix, backHref, backLabel, eyebrow } = Astro.props;
+const key = (suffix: string) => `${contentPrefix}.${suffix}`;
+---
+
+<section class="pb-16 pt-32 lg:pb-28 lg:pt-44">
+  <Wrapper variant="standard">
+    <a href={backHref} class="font-mono text-xs uppercase tracking-[0.16em] text-accent-400 transition-colors hover:text-accent-200">
+      ← {backLabel}
+    </a>
+
+    <div class="section-panel mt-8 rounded-[2rem] p-7 lg:mt-12 lg:p-12">
+      <div class="grid grid-cols-1 gap-9 lg:grid-cols-4 lg:items-start">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-accent-400">
+            {getContent(key("year"), item.year)}
+          </p>
+        </div>
+
+        <div class="lg:col-span-2">
+          <Text tag="h1" variant="displaySM" class="font-semibold leading-tight tracking-tighter text-white">
+            {getContent(key("title"), item.title)}
+          </Text>
+          <p class="mt-6 max-w-2xl text-sm leading-relaxed text-base-300">
+            {getContent(key("summary"), item.detail.summary)}
+          </p>
+        </div>
+
+        <aside class="space-y-5 border-t border-base-800 pt-6 lg:border-t-0 lg:pt-0">
+          <span class="project-status inline-flex">{getContent(key("category"), item.category)}</span>
+          {
+            item.detail.meta.map((entry, index) => (
+              <div>
+                <p class="text-xs uppercase tracking-[0.15em] text-base-500">
+                  {getContent(key(`meta.${index}.label`), entry.label)}
+                </p>
+                <p class="mt-1 text-sm text-base-200">
+                  {getContent(key(`meta.${index}.value`), entry.value)}
+                </p>
+              </div>
+            ))
+          }
+        </aside>
+      </div>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
+      {
+        item.detail.blocks.map((block, index) => (
+          <article class="project-card rounded-[2rem] p-7 lg:p-9">
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-accent-400">
+              {eyebrow} 0{index + 1}
+            </p>
+            <Text tag="h2" variant="textLG" class="mt-8 font-semibold leading-tight text-white">
+              {getContent(key(`blocks.${index}.heading`), block.heading)}
+            </Text>
+            <p class="mt-4 text-sm leading-relaxed text-base-300">
+              {getContent(key(`blocks.${index}.text`), block.text)}
+            </p>
+            <p class="mt-8 border-t border-base-800 pt-5 text-xs leading-relaxed text-base-500">
+              {getContent(key(`blocks.${index}.aside`), block.aside)}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-12">
+      <a href={backHref} class="font-mono text-xs uppercase tracking-[0.16em] text-accent-400 transition-colors hover:text-accent-200">
+        ← {backLabel}
+      </a>
+    </div>
+  </Wrapper>
+</section>

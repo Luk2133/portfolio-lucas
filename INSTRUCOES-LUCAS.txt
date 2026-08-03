@@ -1,0 +1,43 @@
+PORTFÓLIO EDITADO — LUCAS BOSCARINO
+
+O que já foi alterado:
+- Nome, cidade e área profissional.
+- Sua foto na apresentação.
+- Visual cyber escuro e discreto.
+- Seção “Sobre mim”.
+- Projeto “Gerador de Títulos do Carl”.
+- Projeto “Website Institucional para Igreja”.
+- Formação em Análise e Desenvolvimento de Sistemas (ADS) — FAM.
+- Pós-graduação em Desenvolvimento Full Stack — Gran Cursos.
+- Pós-graduação em Teste de Software — Gran Cursos.
+- Modalidade EAD indicada nas três formações.
+- E-mail e GitHub adicionados à seção de contato.
+- Botão e sistema de edição removidos da versão final.
+- TDAH e autismo não foram mencionados no texto.
+
+Contato inserido:
+- E-mail: lucasboscarino98@gmail.com
+- GitHub: https://github.com/Luk2133?tab=repositories
+
+Ainda pode ser adicionado futuramente:
+- LinkedIn.
+- Datas de início e conclusão das formações.
+- Links e imagens dos projetos quando forem desenvolvidos.
+
+COMO RODAR NO WINDOWS
+
+1. Extraia este ZIP.
+2. Abra a pasta no VS Code.
+3. Abra o terminal nessa pasta.
+4. Rode:
+
+npm.cmd install
+npm.cmd run dev
+
+5. Abra o endereço exibido, normalmente:
+http://localhost:4321/
+
+Se o PowerShell aceitar o comando npm normalmente, também pode usar:
+
+npm install
+npm run dev

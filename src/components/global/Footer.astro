@@ -1,0 +1,41 @@
+---
+import Logo from "@/components/assets/Logo.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+const year = new Date().getFullYear();
+---
+
+<footer id="contato" class="scroll-mt-28 py-10">
+  <Wrapper variant="standard">
+    <div class="section-panel rounded-[2rem] p-7 lg:p-10">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-4 lg:items-end">
+        <div class="lg:col-span-2">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent-400">Contato</p>
+          <h2 class="mt-4 max-w-xl text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
+            Aberto a oportunidades para aprender, colaborar e construir projetos reais.
+          </h2>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              href="mailto:lucasboscarino98@gmail.com"
+              class="rounded-full border border-base-700 px-5 py-3 text-sm text-white transition-colors hover:border-accent-400 hover:text-accent-300"
+            >
+              lucasboscarino98@gmail.com
+            </a>
+            <a
+              href="https://github.com/Luk2133?tab=repositories"
+              target="_blank"
+              rel="noreferrer"
+              class="rounded-full border border-base-700 px-5 py-3 text-sm text-white transition-colors hover:border-accent-400 hover:text-accent-300"
+            >
+              GitHub
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-start-4 lg:text-right">
+          <p class="text-xs text-base-400">{year}</p>
+          <Logo class="mt-1 inline-block text-sm font-semibold text-white" />
+          <p class="mt-2 text-xs text-base-500">Campina Grande, PB</p>
+        </div>
+      </div>
+    </div>
+  </Wrapper>
+</footer>

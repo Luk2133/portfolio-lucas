@@ -1,0 +1,186 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@plugin "tailwind-scrollbar-hide";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --color-accent-50: oklch(0.98 0.025 210);
+  --color-accent-100: oklch(0.95 0.05 210);
+  --color-accent-200: oklch(0.9 0.09 210);
+  --color-accent-300: oklch(0.84 0.13 210);
+  --color-accent-400: oklch(0.76 0.15 210);
+  --color-accent-500: oklch(0.66 0.16 220);
+  --color-accent-600: oklch(0.56 0.14 225);
+  --color-accent-700: oklch(0.47 0.12 228);
+  --color-accent-800: oklch(0.39 0.09 230);
+  --color-accent-900: oklch(0.31 0.07 232);
+  --color-accent-950: oklch(0.22 0.05 235);
+  --color-base-50: oklch(0.985 0 0);
+  --color-base-100: oklch(0.97 0 0);
+  --color-base-200: oklch(0.922 0 0);
+  --color-base-300: oklch(0.87 0 0);
+  --color-base-400: oklch(0.708 0 0);
+  --color-base-500: oklch(0.556 0 0);
+  --color-base-600: oklch(0.439 0 0);
+  --color-base-700: oklch(0.371 0 0);
+  --color-base-800: oklch(0.269 0 0);
+  --color-base-900: oklch(0.205 0 0);
+  --color-base-950: oklch(0.12 0.012 240);
+}
+
+html { background: #05070d; }
+
+body {
+  position: relative;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 78% 8%, color-mix(in oklab, var(--color-accent-500) 16%, transparent) 0, transparent 30rem),
+    radial-gradient(circle at 8% 62%, rgba(81, 61, 255, 0.12) 0, transparent 34rem),
+    #05070d;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.2;
+  background-image:
+    linear-gradient(rgba(102, 226, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(102, 226, 255, 0.16) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 78%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 0 48%, rgba(82, 222, 255, 0.035) 49%, transparent 50% 100%);
+  background-size: 220px 220px;
+}
+
+.site-nav {
+  border-bottom: 1px solid rgba(113, 226, 255, 0.12);
+  background: rgba(5, 7, 13, 0.75);
+  backdrop-filter: blur(18px);
+}
+
+.section-panel,
+.project-card {
+  border: 1px solid rgba(113, 226, 255, 0.14);
+  background: linear-gradient(145deg, rgba(17, 24, 39, 0.76), rgba(6, 10, 18, 0.84));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035), 0 24px 70px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(12px);
+}
+
+.project-card {
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(113, 226, 255, 0.34);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.36), 0 0 45px rgba(73, 210, 255, 0.08);
+}
+
+.project-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  background-image:
+    linear-gradient(rgba(113, 226, 255, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(113, 226, 255, 0.15) 1px, transparent 1px);
+  background-size: 30px 30px;
+  mask-image: linear-gradient(to bottom left, black, transparent 72%);
+}
+
+.project-status,
+.skill-chip {
+  border: 1px solid rgba(113, 226, 255, 0.22);
+  background: rgba(54, 194, 255, 0.07);
+  color: var(--color-accent-300);
+}
+
+.project-status {
+  border-radius: 999px;
+  padding: 0.45rem 0.7rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.skill-chip {
+  border-radius: 999px;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.72rem;
+}
+
+.profile-frame {
+  border: 1px solid rgba(113, 226, 255, 0.3);
+  box-shadow: 0 35px 90px rgba(0, 0, 0, 0.42), 0 0 70px rgba(70, 218, 255, 0.12);
+}
+
+.profile-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(5, 7, 13, 0.4), transparent 45%);
+}
+
+.profile-scanline {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.1;
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 5px, rgba(126, 230, 255, 0.3) 6px);
+}
+
+.cyber-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  border: 1px solid rgba(113, 226, 255, 0.45);
+  border-radius: 999px;
+  padding: 0.7rem 1.1rem;
+  background: color-mix(in oklab, var(--color-accent-500) 18%, transparent);
+  color: white;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cyber-button:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent-300);
+  background: color-mix(in oklab, var(--color-accent-500) 28%, transparent);
+}
+
+.cyber-button-secondary { background: rgba(255, 255, 255, 0.025); }
+
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button { cursor: none; }
+}
+
+.scroll-word-wrap { padding-bottom: 0.08em; }
+.scroll-word { will-change: transform, opacity, filter; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

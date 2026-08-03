@@ -1,0 +1,53 @@
+---
+import { Image } from "astro:assets";
+import profileImage from "@/images/profile/lucas-boscarino.jpg";
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import { getContent } from "@/lib/getContent";
+
+const introDefault =
+  "Olá, sou Lucas Boscarino. Desenvolvedor Full Stack em formação, transformando ideias em experiências para a web.";
+---
+
+<section id="inicio" class="relative overflow-hidden">
+  <Wrapper variant="standard" class="pb-16 pt-40 lg:pb-28 lg:pt-56">
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-4 lg:gap-8">
+      <div class="lg:col-span-2">
+        <div class="profile-frame relative mx-auto max-w-md overflow-hidden rounded-[2rem] lg:mx-0">
+          <Image
+            src={profileImage}
+            alt="Foto de Lucas Boscarino de Souza"
+            width={1024}
+            height={1024}
+            loading="eager"
+            decoding="async"
+            class="aspect-square size-full object-cover object-[50%_38%]"
+          />
+          <div class="profile-scanline" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2">
+        <p class="mb-5 font-mono text-xs uppercase tracking-[0.22em] text-accent-400">
+          Campina Grande, PB // Brasil
+        </p>
+        <Text
+          tag="h1"
+          variant="displayLG"
+          class="font-semibold leading-[1.08] text-left tracking-tighter text-white"
+          data-editable="intro.text"
+        >
+          {getContent("intro.text", introDefault)}
+        </Text>
+        <p class="mt-7 max-w-xl text-sm leading-relaxed text-base-300 sm:text-base">
+          Estou desenvolvendo minhas habilidades por meio de estudos e projetos práticos,
+          com foco em criar interfaces claras, funcionais e fáceis de usar.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="cyber-button" href="#projects">Ver projetos</a>
+          <a class="cyber-button cyber-button-secondary" href="#about">Sobre mim</a>
+        </div>
+      </div>
+    </div>
+  </Wrapper>
+</section>

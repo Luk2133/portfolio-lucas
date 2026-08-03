@@ -1,0 +1,41 @@
+---
+import Logo from "@/components/assets/Logo.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import { getContent } from "@/lib/getContent";
+
+const links = [
+  { href: "#about", text: "Sobre" },
+  { href: "#projects", text: "Projetos" },
+  { href: "#education", text: "Formação" },
+];
+---
+
+<nav class="site-nav fixed top-0 z-20 w-full">
+  <Wrapper variant="standard" class="py-4">
+    <div class="grid grid-cols-2 items-start gap-4 lg:grid-cols-4">
+      <a href="#inicio" class="group flex">
+        <Logo class="text-xs font-semibold tracking-tight text-white transition-colors group-hover:text-accent-300" />
+      </a>
+      <Text tag="p" variant="textXS" class="hidden tracking-tight text-base-300 sm:block">
+        <span>{getContent("nav.location", "Campina Grande, PB")}</span><br />
+        <span>{getContent("nav.role", "Desenvolvedor Full Stack em formação")}</span>
+      </Text>
+      <div class="hidden items-center gap-8 lg:flex">
+        {
+          links.map((link) => (
+            <a href={link.href} class="text-xs tracking-tight text-base-300 transition-colors hover:text-accent-300">
+              {link.text}
+            </a>
+          ))
+        }
+      </div>
+      <a
+        href="#contato"
+        class="ml-auto text-xs tracking-tight text-base-300 transition-colors hover:text-accent-300"
+      >
+        Contato
+      </a>
+    </div>
+  </Wrapper>
+</nav>
