@@ -4,6 +4,7 @@ import react from "@astrojs/react";
 
 export default defineConfig({
   site: "https://luk2133.github.io",
+  base: "/portfolio-lucas",
 
   vite: {
     plugins: [tailwindcss()],
