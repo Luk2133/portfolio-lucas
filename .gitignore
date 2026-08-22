@@ -1,0 +1,22 @@
+# Astro / build
+.astro/
+dist/
+
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editors / operating systems
+.vscode/
+.DS_Store
+Thumbs.db

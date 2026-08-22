@@ -37,6 +37,18 @@ const key = (suffix: string) => `${contentPrefix}.${suffix}`;
           <p class="mt-6 max-w-2xl text-sm leading-relaxed text-base-300">
             {getContent(key("summary"), item.detail.summary)}
           </p>
+          {
+            item.liveUrl && (
+              <a
+                href={item.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-7 inline-flex items-center gap-2 rounded-full border border-accent-400/40 px-5 py-3 font-mono text-xs uppercase tracking-[0.16em] text-accent-300 transition-colors hover:border-accent-300 hover:text-accent-200"
+              >
+                Acessar site <span aria-hidden="true">↗</span>
+              </a>
+            )
+          }
         </div>
 
         <aside class="space-y-5 border-t border-base-800 pt-6 lg:border-t-0 lg:pt-0">

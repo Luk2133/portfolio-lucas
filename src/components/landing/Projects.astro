@@ -10,7 +10,7 @@ import { getContent } from "@/lib/getContent";
     <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-4">
       <div class="lg:col-start-2">
         <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent-400">
-          {getContent("sections.projects.eyebrow", "Projetos planejados")}
+          {getContent("sections.projects.eyebrow", "Projetos")}
         </p>
       </div>
       <Text
@@ -18,19 +18,21 @@ import { getContent } from "@/lib/getContent";
         variant="textXL"
         class="font-semibold leading-snug tracking-tight text-white lg:col-span-2"
       >
-        {getContent("sections.projects.title", "Próximos projetos")}
+        {getContent("sections.projects.title", "Projetos realizados")}
       </Text>
     </div>
 
     <p class="mt-5 max-w-2xl text-sm leading-relaxed text-base-400 lg:ml-[25%]">
-      Ideias que estou preparando para aplicar o que venho aprendendo e transformar estudo em experiência prática.
+      Projetos práticos desenvolvidos para aplicar conhecimento e resolver necessidades reais.
     </p>
 
-    <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+    <div class="mt-12 grid grid-cols-1 gap-6">
       {
         projectItems.map((project, index) => (
           <a
-            href={`/projeto/${project.slug}`}
+            href={project.liveUrl ?? `/projeto/${project.slug}`}
+            target={project.liveUrl ? "_blank" : undefined}
+            rel={project.liveUrl ? "noopener noreferrer" : undefined}
             class="project-card group relative min-h-[26rem] overflow-hidden rounded-[2rem] p-7 sm:p-9"
           >
             <div class="project-grid" aria-hidden="true"></div>
@@ -56,7 +58,7 @@ import { getContent } from "@/lib/getContent";
                   {getContent(`projects.${project.slug}.description`, project.description)}
                 </p>
                 <span class="mt-8 inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-accent-300">
-                  Ver planejamento <span aria-hidden="true">↗</span>
+                  {project.liveUrl ? "Acessar site" : "Ver projeto"} <span aria-hidden="true">↗</span>
                 </span>
               </div>
             </div>
